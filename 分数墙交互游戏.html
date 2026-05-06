@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>分数墙探险岛 · 折纸展开涂色演示</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            user-select: none;
+        }
+        body {
+            background: linear-gradient(145deg, #f9e7b3 0%, #f5cda0 100%);
+            font-family: 'Segoe UI', 'Comic Neue', 'Comic Sans MS', 'Chalkboard SE', cursive, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+        }
+        .game-box {
+            max-width: 1100px;
+            width: 100%;
+            background: #fffef7;
+            border-radius: 64px;
+            box-shadow: 0 20px 35px rgba(0,0,0,0.2);
+            padding: 24px 28px 32px;
+            border: 3px solid #ffbc6e;
+        }
+        h1 {
+            text-align: center;
+            font-size: 2rem;
+            margin: 0 0 8px;
+            color: #d44c2f;
+            background: #fff0d4;
+            border-radius: 60px;
+            padding: 10px 0;
+        }
+        .two-columns {
+            display: flex;
+            gap: 24px;
+            flex-wrap: wrap;
+            margin: 20px 0;
+        }
+        .wall-col {
+            flex: 2;
+            min-width: 260px;
+        }
+        .demo-col {
+            flex: 1.5;
+            min-width: 260px;
+            background: #fef1e0;
+            border-radius: 48px;
+            padding: 16px;
+            box-shadow: inset 0 0 0 2px #ffe1b9, 0 8px 15px rgba(0,0,0,0.05);
+        }
+        .robot-area {
+            background: #eef4e8;
+            border-radius: 48px;
+            padding: 12px 20px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            border-left: 12px solid #4c8b4c;
+        }
+        .robot-avatar {
+            font-size: 3rem;
+        }
+        .robot-talk {
+            flex: 1;
+            font-size: 1rem;
+            font-weight: bold;
+            color: #2d5e2d;
+        }
+        .wall-container {
+            background: #fdebd0;
+            border-radius: 48px;
+            padding: 20px;
+            margin: 15px 0;
+        }
+        .fraction-bar {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin: 15px 0;
+            background: #fff2e0;
+            padding: 8px 16px;
+            border-radius: 60px;
+        }
+        .bar-label {
+            width: 70px;
+            font-size: 1.4rem;
+            font-weight: bold;
+            color: #b64926;
+        }
+        .bar-bg {
+            flex: 1;
+            height: 48px;
+            background: #ffe0c0;
+            border-radius: 60px;
+            overflow: hidden;
+            box-shadow: inset 0 1px 3px #c2a070;
+        }
+        .bar-fill {
+            background: #f39c12;
+            width: 0%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            padding-right: 12px;
+            color: white;
+            font-weight: bold;
+            transition: width 0.3s ease;
+        }
+        .controls {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+            margin: 15px 0;
+            flex-wrap: wrap;
+        }
+        .ctrl-btn {
+            background: #ffaa5e;
+            border: none;
+            font-size: 1rem;
+            padding: 8px 18px;
+            border-radius: 40px;
+            font-weight: bold;
+            color: #482812;
+            cursor: pointer;
+            transition: 0.05s linear;
+            box-shadow: 0 3px 0 #b4622a;
+        }
+        .ctrl-btn:active {
+            transform: translateY(2px);
+            box-shadow: 0 1px 0 #b4622a;
+        }
+        .demo-title {
+            text-align: center;
+            font-weight: bold;
+            background: #ffddb0;
+            border-radius: 40px;
+            padding: 6px;
+            margin-bottom: 20px;
+        }
+        .canvas-container {
+            background: #fffaf0;
+            border-radius: 32px;
+            padding: 16px 12px;
+            text-align: center;
+        }
+        canvas {
+            background: #fff8e7;
+            border-radius: 16px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            display: block;
+            margin: 0 auto;
+            width: 100%;
+            max-width: 280px;
+            height: auto;
+            border: 2px solid #e0a878;
+        }
+        .step-text {
+            font-weight: bold;
+            color: #c96f2c;
+            margin-top: 15px;
+            font-size: 0.95rem;
+            text-align: center;
+        }
+        .challenge-area {
+            background: #fff4e6;
+            border-radius: 48px;
+            padding: 16px 20px;
+            margin-top: 20px;
+        }
+        .quiz-question {
+            font-size: 1.2rem;
+            font-weight: bold;
+            background: #ffefcf;
+            padding: 12px;
+            border-radius: 48px;
+            text-align: center;
+        }
+        .options {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin: 18px 0;
+            flex-wrap: wrap;
+        }
+        .opt {
+            background: #ffe0b5;
+            padding: 8px 24px;
+            border-radius: 60px;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: 0.1s;
+        }
+        .opt.selected {
+            background: #f39c12;
+            color: white;
+        }
+        .feedback {
+            text-align: center;
+            margin: 14px 0;
+            font-style: italic;
+            color: #a1582c;
+        }
+        .next-btn {
+            background: #5ca05c;
+            border: none;
+            padding: 8px 20px;
+            font-size: 1rem;
+            font-weight: bold;
+            border-radius: 40px;
+            color: white;
+            cursor: pointer;
+            display: block;
+            margin: 10px auto;
+            width: 80%;
+        }
+        .score-board {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            background: #fae2c6;
+            padding: 8px 16px;
+            border-radius: 50px;
+            margin-bottom: 15px;
+        }
+        footer {
+            text-align: center;
+            font-size: 0.75rem;
+            color: #b48b5a;
+            margin-top: 20px;
+        }
+        @media (max-width: 760px) {
+            .game-box { padding: 16px; }
+            .bar-label { font-size: 1rem; width: 55px; }
+        }
+    </style>
+    <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" id="MathJax-script" async></script>
+</head>
+<body>
+<div class="game-box">
+    <h1>🧱 分数墙探险岛 · 折纸涂色演示</h1>
+    <div class="robot-area">
+        <div class="robot-avatar">🤖🔍</div>
+        <div class="robot-talk" id="robotSpeech">点击对折按钮，右边会展开纸条并涂色“一份”，左边分数墙同时建造！</div>
+    </div>
+
+    <div class="two-columns">
+        <!-- 左侧：分数墙 -->
+        <div class="wall-col">
+            <div class="wall-container">
+                <div id="fractionWallArea"></div>
+                <div class="controls">
+                    <button class="ctrl-btn" id="fold1">📄 第1次对折 → ½</button>
+                    <button class="ctrl-btn" id="fold2">📏 第2次对折 → ¼</button>
+                    <button class="ctrl-btn" id="fold3">✂️ 第3次对折 → ⅛</button>
+                    <button class="ctrl-btn" id="resetWall">🔄 重置墙</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 右侧：折纸展开 + 涂色演示 -->
+        <div class="demo-col">
+            <div class="demo-title">✂️ 折纸课堂 · 展开并涂色 ✂️</div>
+            <div class="canvas-container">
+                <canvas id="paperCanvas" width="280" height="140" style="width:100%; height:auto; max-width:280px; aspect-ratio:280/140"></canvas>
+                <div id="stepDesc" class="step-text">✨ 点击上方按钮，看纸条对折后展开，涂色一份 ✨</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 闯关挑战 -->
+    <div class="challenge-area">
+        <div class="score-board">
+            <span>⭐ 通关星星: <span id="starCount">0</span> / 3</span>
+            <span>🏆 第 <span id="levelNum">1</span> / 3 关</span>
+        </div>
+        <div class="quiz-question" id="questionText">哪个分数更大？</div>
+        <div class="options" id="optionsArea"></div>
+        <div class="feedback" id="fbMsg">✨ 点击答案，选对后解锁下一关~</div>
+        <button class="next-btn" id="nextLevelBtn" disabled>🔒 下一关 (需答对)</button>
+    </div>
+    <footer>⭐ 每次对折，右侧画出展开后的纸条并涂色第一份；左侧分数墙同步生长！</footer>
+</div>
+
+<script>
+    // ---------- 分数墙状态 ----------
+    let folds = 0;  // 0:无, 1:有1/2, 2:有1/4, 3:有1/8
+    const wallContainer = document.getElementById('fractionWallArea');
+    const robotTalk = document.getElementById('robotSpeech');
+    const levelNumSpan = document.getElementById('levelNum');
+    const starCountSpan = document.getElementById('starCount');
+    const questionEl = document.getElementById('questionText');
+    const optionsDiv = document.getElementById('optionsArea');
+    const fbMsgDiv = document.getElementById('fbMsg');
+    const nextBtn = document.getElementById('nextLevelBtn');
+
+    // Canvas 元素
+    const canvas = document.getElementById('paperCanvas');
+    const ctx = canvas.getContext('2d');
+    const stepDesc = document.getElementById('stepDesc');
+
+    // 绘制纸条（根据折叠次数）
+    function drawPaper(foldLevel) {
+        const w = canvas.width;
+        const h = canvas.height;
+        ctx.clearRect(0, 0, w, h);
+        ctx.fillStyle = "#fff8e7";
+        ctx.fillRect(0, 0, w, h);
+        ctx.strokeStyle = "#e0a878";
+        ctx.lineWidth = 2;
+        ctx.strokeRect(2, 2, w-4, h-4);
+
+        if (foldLevel === 0) {
+            // 未折叠：空白长条，无折痕
+            ctx.fillStyle = "#ffe0b5";
+            ctx.font = "bold 16px 'Segoe UI'";
+            ctx.fillText("📄 未折叠", w/2-40, h/2);
+            stepDesc.innerHTML = "✨ 点击对折按钮，开始建造分数墙 ✨";
+            return;
+        }
+
+        let parts = Math.pow(2, foldLevel); // 2,4,8
+        let partWidth = w / parts;
+        // 绘制折痕线 (虚线)
+        ctx.beginPath();
+        ctx.setLineDash([5, 5]);
+        for (let i = 1; i < parts; i++) {
+            let x = i * partWidth;
+            ctx.moveTo(x, 4);
+            ctx.lineTo(x, h-4);
+            ctx.stroke();
+        }
+        ctx.setLineDash([]);
+        
+        // 涂色第一份 (左侧第一份)
+        ctx.fillStyle = "rgba(243, 156, 18, 0.5)"; // 半透明橙色
+        ctx.fillRect(2, 2, partWidth-2, h-4);
+        
+        // 标注分数
+        let fractionText = "";
+        if (foldLevel === 1) fractionText = "½";
+        else if (foldLevel === 2) fractionText = "¼";
+        else if (foldLevel === 3) fractionText = "⅛";
+        ctx.font = "bold 20px 'Times New Roman'";
+        ctx.fillStyle = "#c0392b";
+        ctx.shadowBlur = 0;
+        ctx.fillText(fractionText, partWidth/2-12, h/2+6);
+        
+        // 更新说明文字
+        if (foldLevel === 1) stepDesc.innerHTML = "📌 第一次对折后展开 → 纸条分成 <strong>2份</strong>，涂色其中<strong>1份</strong>，就是 <strong>½</strong>";
+        else if (foldLevel === 2) stepDesc.innerHTML = "📌 第二次对折后展开 → 纸条分成 <strong>4份</strong>，涂色其中<strong>1份</strong>，就是 <strong>¼</strong>";
+        else if (foldLevel === 3) stepDesc.innerHTML = "📌 第三次对折后展开 → 纸条分成 <strong>8份</strong>，涂色其中<strong>1份</strong>，就是 <strong>⅛</strong>";
+    }
+
+    // 渲染分数墙（左侧）
+    function renderWall() {
+        let html = `<div style="font-size:0.9rem; margin-bottom: 8px;">📐 我的分数墙 <span style="background:#f7d9b5; padding:2px 8px; border-radius:30px;">折叠次数: ${folds}</span></div>`;
+        const fractions = [
+            { den: 2, label: "½", foldRequired: 1, widthPercent: 50 },
+            { den: 4, label: "¼", foldRequired: 2, widthPercent: 25 },
+            { den: 8, label: "⅛", foldRequired: 3, widthPercent: 12.5 }
+        ];
+        for (let f of fractions) {
+            let isUnlocked = (folds >= f.foldRequired);
+            let fillWidth = isUnlocked ? f.widthPercent : 0;
+            let fillColor = isUnlocked ? "#f39c12" : "#ddd2b0";
+            let extraStyle = isUnlocked ? "" : "filter: grayscale(0.3);";
+            html += `
+                <div class="fraction-bar">
+                    <div class="bar-label">${f.label}</div>
+                    <div class="bar-bg">
+                        <div class="bar-fill" style="width: ${fillWidth}%; background: ${fillColor}; ${extraStyle}">
+                            ${isUnlocked ? f.label : '🔒'}
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+        wallContainer.innerHTML = html;
+    }
+
+    // 折叠操作（同时更新分数墙和右侧画板）
+    function setFold(level) {
+        if (level === 1 && folds < 1) {
+            folds = 1;
+            robotTalk.innerText = "🎉 第一次对折！纸条变成2格，涂色一份就是½。";
+        } else if (level === 2 && folds < 2) {
+            if (folds >= 1) { 
+                folds = 2; 
+                robotTalk.innerText = "✌️ 第二次对折！¼出现了，观察格子长度，½比¼长。"; 
+            } else { 
+                robotTalk.innerText = "🔔 请先完成第一次对折再折¼哟！"; 
+                return; 
+            }
+        } else if (level === 3 && folds < 3) {
+            if (folds >= 2) { 
+                folds = 3; 
+                robotTalk.innerText = "🧠 第三次对折！⅛出现啦，看分数墙：½最长，⅛最短。分母越大分数越小！"; 
+            } else { 
+                robotTalk.innerText = "📌 还差¼没折出来，先折¼吧~"; 
+                return; 
+            }
+        } else {
+            robotTalk.innerText = "✨ 已经折过啦！重置后再试试吧～";
+            return;
+        }
+        renderWall();
+        drawPaper(folds);   // 更新右侧画板
+        updateChallengeButtonsByWall();
+    }
+
+    function resetWall() {
+        folds = 0;
+        renderWall();
+        drawPaper(0);
+        robotTalk.innerText = "分数墙已重置！从第一次对折开始建造吧 💪";
+        stepDesc.innerHTML = "✨ 分数墙已重置，点击对折按钮重新开始 ✨";
+    }
+
+    function updateChallengeButtonsByWall() {
+        if (folds < 3 && currentLevel === 2) {
+            robotTalk.innerText = "🤖 第三关需要推理，但分数墙能帮你验证！折出⅛会更直观哟～";
+        } else if (folds < 2 && currentLevel === 1) {
+            robotTalk.innerText = "建议先折到¼，用分数墙对比排序会更容易！";
+        }
+    }
+
+    // ---------- 闯关逻辑（与之前相同，确保稳定） ----------
+    const levels = [
+        { question: "🧐 哪个分数更大？", left: { label: "¼", value: "left", den: 4 }, right: { label: "⅛", value: "right", den: 8 }, correct: "left", hint: "观察分数墙，格子越长分数越大。¼的格子比⅛长。" },
+        { question: "📊 从大到小排一排，哪个顺序正确？", options: ["½ > ¼ > ⅛", "⅛ > ¼ > ½", "¼ > ½ > ⅛"], correctIdx: 0, hint: "分数墙上一目了然: ½格子最长，其次¼，⅛最短。" },
+        { question: "🔮 猜一猜：哪个更大？ (不用分数墙，用规律)", left: { label: "⅕", value: "left", den: 5 }, right: { label: "⅒", value: "right", den: 10 }, correct: "left", hint: "分子都是1，分母小的分数更大。5<10，所以⅕ > ⅒" }
+    ];
+    let currentLevel = 0;
+    let stars = 0;
+    let levelPassed = [false, false, false];
+
+    function renderLevel() {
+        const level = levels[currentLevel];
+        levelNumSpan.innerText = currentLevel+1;
+        if (levelPassed[currentLevel]) {
+            questionEl.innerText = "✅ 此关已通过！点击下一关";
+            optionsDiv.innerHTML = `<div style="color:green;">🎉 已完成</div>`;
+            fbMsgDiv.innerText = "太棒了，继续前进吧！";
+            nextBtn.disabled = false;
+            nextBtn.innerText = "🚀 下一关";
+            return;
+        }
+        if (currentLevel === 0 || currentLevel === 2) {
+            questionEl.innerText = level.question;
+            let left = level.left, right = level.right;
+            optionsDiv.innerHTML = `<div class="opt" data-choice="left">${left.label}</div><div class="opt" data-choice="right">${right.label}</div>`;
+            document.querySelectorAll('.opt').forEach(opt => {
+                opt.removeEventListener('click', handleOptClick);
+                opt.addEventListener('click', handleOptClick);
+            });
+            function handleOptClick(e) {
+                if (levelPassed[currentLevel]) return;
+                let choice = e.currentTarget.getAttribute('data-choice');
+                if (choice === level.correct) {
+                    levelPassed[currentLevel] = true;
+                    stars = levelPassed.filter(v=>v===true).length;
+                    starCountSpan.innerText = stars;
+                    fbMsgDiv.innerHTML = `✅ 正确！ ${level.hint}  获得⭐`;
+                    robotTalk.innerText = `🎉 闯关成功！ ${level.hint}`;
+                    nextBtn.disabled = false;
+                    nextBtn.innerText = "🏁 下一关";
+                    e.currentTarget.style.background = "#b9e6b0";
+                } else {
+                    fbMsgDiv.innerHTML = `❌ 不对哦。 ${level.hint} 再试试看！`;
+                    robotTalk.innerText = `🤔 ${level.hint}`;
+                    e.currentTarget.style.background = "#ffcd94";
+                    setTimeout(()=> e.currentTarget.style.background = "#ffe0b5", 300);
+                }
+            }
+        } 
+        else if (currentLevel === 1) {
+            questionEl.innerText = level.question;
+            let optionsHtml = `<div>`;
+            level.options.forEach((optText, idx) => { optionsHtml += `<div class="opt" data-sortidx="${idx}">${optText}</div>`; });
+            optionsHtml += `</div>`;
+            optionsDiv.innerHTML = optionsHtml;
+            document.querySelectorAll('.opt').forEach(opt => {
+                opt.removeEventListener('click', handleSortClick);
+                opt.addEventListener('click', handleSortClick);
+            });
+            function handleSortClick(e) {
+                if (levelPassed[currentLevel]) return;
+                let selectedIdx = parseInt(e.currentTarget.getAttribute('data-sortidx'));
+                if (selectedIdx === level.correctIdx) {
+                    levelPassed[currentLevel] = true;
+                    stars = levelPassed.filter(v=>v===true).length;
+                    starCountSpan.innerText = stars;
+                    fbMsgDiv.innerHTML = `🎉 正确！ ${level.hint}  ⭐`;
+                    robotTalk.innerText = `厉害！排序正确，½ > ¼ > ⅛！`;
+                    nextBtn.disabled = false;
+                    nextBtn.innerText = "🏁 下一关";
+                    e.currentTarget.style.background = "#b9e6b0";
+                } else {
+                    fbMsgDiv.innerHTML = `❌ 顺序不对，看看分数墙长度对比：½最长，¼次之，⅛最短。`;
+                    robotTalk.innerText = `📏 分数墙一目了然：½格子>¼格子>⅛格子。`;
+                    e.currentTarget.style.background = "#ffcd94";
+                    setTimeout(()=> e.currentTarget.style.background = "#ffe0b5", 400);
+                }
+            }
+        }
+        nextBtn.disabled = !levelPassed[currentLevel];
+    }
+
+    function nextLevel() {
+        if (!levelPassed[currentLevel]) {
+            fbMsgDiv.innerHTML = "⚠️ 请先答对本关题目，点亮星星✨";
+            robotTalk.innerText = "完成当前关卡挑战，才能继续前进！";
+            return;
+        }
+        if (currentLevel + 1 < levels.length) {
+            currentLevel++;
+            renderLevel();
+            fbMsgDiv.innerHTML = "✨ 新关卡！运用分数墙或规律解答~";
+            robotTalk.innerText = `进入第${currentLevel+1}关，加油！`;
+            nextBtn.disabled = true;
+            nextBtn.innerText = "🔒 答对此关解锁下一关";
+        } else {
+            if (levelPassed[0] && levelPassed[1] && levelPassed[2]) {
+                fbMsgDiv.innerHTML = "🎉🎉🎉 恭喜你集齐三颗星！成为“分数小英雄”！ 🎉🎉🎉";
+                robotTalk.innerText = "🏆 你完全理解了几分之一的比较！太厉害了！";
+                nextBtn.disabled = true;
+                nextBtn.innerText = "🏆 通关完成 🏆";
+            }
+        }
+    }
+
+    function resetGame() {
+        currentLevel = 0;
+        levelPassed = [false, false, false];
+        stars = 0;
+        starCountSpan.innerText = "0";
+        folds = 0;
+        renderWall();
+        drawPaper(0);
+        renderLevel();
+        robotTalk.innerText = "游戏已重置！重新建造分数墙并答题吧✌️";
+        fbMsgDiv.innerHTML = "✨ 点击答案，选对后解锁下一关~";
+        nextBtn.disabled = true;
+        nextBtn.innerText = "🔒 下一关 (需答对)";
+        stepDesc.innerHTML = "✨ 游戏重置，点击对折按钮重新开始 ✨";
+    }
+
+    // 绑定按钮
+    document.getElementById('fold1').addEventListener('click', () => setFold(1));
+    document.getElementById('fold2').addEventListener('click', () => setFold(2));
+    document.getElementById('fold3').addEventListener('click', () => setFold(3));
+    document.getElementById('resetWall').addEventListener('click', () => resetWall());
+    nextBtn.addEventListener('click', nextLevel);
+
+    // 重置全部进度按钮
+    const resetGameBtn = document.createElement('button');
+    resetGameBtn.innerText = '🔄 重置全部闯关进度';
+    resetGameBtn.style.background = "#dc9e6e";
+    resetGameBtn.style.border = "none";
+    resetGameBtn.style.padding = "6px 16px";
+    resetGameBtn.style.borderRadius = "40px";
+    resetGameBtn.style.margin = "10px auto 0";
+    resetGameBtn.style.display = "block";
+    resetGameBtn.style.cursor = "pointer";
+    resetGameBtn.addEventListener('click', resetGame);
+    document.querySelector('.challenge-area').appendChild(resetGameBtn);
+
+    // 初始化
+    renderWall();
+    drawPaper(0);
+    renderLevel();
+</script>
+</body>
+</html>
